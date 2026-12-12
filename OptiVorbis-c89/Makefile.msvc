@@ -1,0 +1,36 @@
+# NMake makefile for Microsoft Visual C++ 6.0.
+# Run from a command prompt after calling VC98\Bin\VCVARS32.BAT:
+#     nmake /f Makefile.msvc
+# The resulting executable is optivorbis.exe.
+
+CC = cl
+CFLAGS = /nologo /W3 /O2 /c
+LINK = link
+OBJ = util.obj bitpack.obj huffman.obj vorbis.obj ogg.obj main.obj
+
+all: optivorbis.exe
+
+optivorbis.exe: $(OBJ)
+	$(LINK) /nologo /OUT:optivorbis.exe $(OBJ)
+
+util.obj: util.c ov.h
+	$(CC) $(CFLAGS) util.c
+
+bitpack.obj: bitpack.c ov.h
+	$(CC) $(CFLAGS) bitpack.c
+
+huffman.obj: huffman.c ov.h
+	$(CC) $(CFLAGS) huffman.c
+
+vorbis.obj: vorbis.c ov.h
+	$(CC) $(CFLAGS) vorbis.c
+
+ogg.obj: ogg.c ov.h
+	$(CC) $(CFLAGS) ogg.c
+
+main.obj: main.c ov.h
+	$(CC) $(CFLAGS) main.c
+
+clean:
+	-@del $(OBJ)
+	-@del optivorbis.exe
